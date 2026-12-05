@@ -462,8 +462,9 @@ function drawAg(){
     for(let i=0;i<n;i++){const d=addD(st,i),o=d.getMonth()!==mon.getMonth();h+=`<button data-d="${ymd(d)}" class="${o?'out':''} ${ymd(d)===ymd(TODAY)?'today':''}" aria-label="${long(d)}">${d.getDate()}${dots(d)}</button>`}
     V.innerHTML=h+'</div>';return}
   $('#lbl').textContent=w.getMonth()===addD(w,6).getMonth()?`${w.getDate()} – ${addD(w,6).getDate()} ${MES[w.getMonth()].slice(0,3)}`:`${w.getDate()} ${MES[w.getMonth()].slice(0,3)} – ${addD(w,6).getDate()} ${MES[addD(w,6).getMonth()].slice(0,3)}`;
-  if(view==='semana'){V.innerHTML='<div class="wk">'+Array.from({length:7},(_,i)=>{const d=addD(w,i),L=evOn(d);
-    return `<div class="wkd ${ymd(d)===ymd(TODAY)?'today':''}"><h4><span>${DOWL[i]} · ${d.getDate()}</span><span>${L.length?L.length+(L.length>1?' eventos':' evento'):''}</span></h4>${L.map(e=>`<div class="it"><i class="dt d-${e.t}"></i><p>${esc(e.h)}<small>${esc(e.hr)} · ${esc(e.w)}</small></p></div>`).join('')||'<div class="free" style="padding:0">Livre</div>'}</div>`}).join('')+'</div>';return}
+  if(view==='semana'){const dias=Array.from({length:7},(_,i)=>{const d=addD(w,i),L=evOn(d);
+    return L.length?`<div class="wkd ${ymd(d)===ymd(TODAY)?'today':''}"><h4><span>${DOWL[i]} · ${d.getDate()}</span><span>${L.length+(L.length>1?' eventos':' evento')}</span></h4>${L.map(e=>`<div class="it"><i class="dt d-${e.t}"></i><p>${esc(e.h)}<small>${esc(e.hr)} · ${esc(e.w)}</small></p></div>`).join('')}</div>`:''}).join('');
+    V.innerHTML=dias?'<div class="wk">'+dias+'</div>':'<div class="free">Nada marcado nesta semana.</div>';return}
   V.innerHTML='<div class="strip">'+Array.from({length:7},(_,i)=>{const d=addD(w,i);return `<button data-d="${ymd(d)}" aria-pressed="${ymd(d)===ymd(sel)}" aria-label="${long(d)}"><small>${DOWS[i]}</small><b>${d.getDate()}</b>${dots(d)}</button>`}).join('')+`</div><div class="dayh">${long(sel)}</div>`+(evOn(sel).map(card).join('')||'<div class="free">Nada marcado neste dia.</div>');
 }
 $('#agchips').innerHTML=Object.entries(TYPES).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${k===cat}">${v}</button>`).join('');
